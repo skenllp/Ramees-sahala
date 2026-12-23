@@ -1062,8 +1062,15 @@ button {
   color: #faf5eb;
 }
 
-.button-gold {
+.event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 12px;
+}
+
+.button-gold {
+  margin-top: 0;
   color: #582e37;
   background: #faf5eb;
   box-shadow: 0 8px 24px rgba(70, 42, 50, 0.16);
