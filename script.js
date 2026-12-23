@@ -28,6 +28,7 @@
 
   function startMusic() {
     if (!audio) return;
+    audio.muted = false;
     audio.volume = 0.55;
     audio.play().then(updateMusicState).catch(updateMusicState);
   }
