@@ -8,32 +8,13 @@
   const gateCard = gate?.querySelector(".gate-card");
   const invitation = document.getElementById("invitation");
   const invitationTitle = document.getElementById("invitation-title");
-  const audio = document.getElementById("wedding-music");
-  const musicToggle = document.getElementById("music-toggle");
   const skipLink = document.querySelector(".skip-link");
   const mainContent = document.getElementById("main-content");
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
   let invitationOpened = false;
 
-  function updateMusicState() {
-    if (!musicToggle || !audio) return;
-    const isOff = audio.paused || audio.muted;
-    musicToggle.classList.toggle("is-muted", isOff);
-    musicToggle.setAttribute(
-      "aria-label",
-      isOff ? "Play background music" : "Mute background music"
-    );
-  }
-
-  function startMusic() {
-    if (!audio) return;
-    audio.muted = false;
-    audio.volume = 0.55;
-    audio.play().then(updateMusicState).catch(updateMusicState);
-  }
-
-  function revealInvitation({ focusHeading = true, playMusic = true, animate = true } = {}) {
+  function revealInvitation({ focusHeading = true, animate = true } = {}) {
     if (invitationOpened || !invitation) return;
     invitationOpened = true;
 
@@ -41,11 +22,6 @@
 
     invitation.hidden = false;
     invitation.setAttribute("aria-hidden", "false");
-
-    if (musicToggle) musicToggle.hidden = false;
-
-    if (playMusic) startMusic();
-    else updateMusicState();
 
     const finishReveal = () => {
       invitation.classList.add("is-revealed");
@@ -73,45 +49,12 @@
   skipLink?.addEventListener("click", (event) => {
     if (invitationOpened) return;
     event.preventDefault();
-    revealInvitation({ focusHeading: false, playMusic: false, animate: false });
+    revealInvitation({ focusHeading: false, animate: false });
     window.setTimeout(() => {
       mainContent?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
       mainContent?.focus({ preventScroll: true });
     }, 0);
   });
-
-  let wasPlayingBeforeHidden = false;
-
-  musicToggle?.addEventListener("click", () => {
-    if (!audio) return;
-    if (audio.paused || audio.muted) {
-      audio.muted = false;
-      wasPlayingBeforeHidden = false;
-      audio.play().then(updateMusicState).catch(updateMusicState);
-    } else {
-      audio.pause();
-      wasPlayingBeforeHidden = false;
-      updateMusicState();
-    }
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (!audio || !invitationOpened) return;
-    if (document.hidden) {
-      if (!audio.paused && !audio.muted) {
-        wasPlayingBeforeHidden = true;
-        audio.pause();
-      }
-    } else {
-      if (wasPlayingBeforeHidden) {
-        wasPlayingBeforeHidden = false;
-        audio.play().then(updateMusicState).catch(updateMusicState);
-      }
-    }
-  });
-
-  audio?.addEventListener("play", updateMusicState);
-  audio?.addEventListener("pause", updateMusicState);
 
   const revealItems = document.querySelectorAll(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -180,7 +123,7 @@
   }
 
   if (window.location.hash && window.location.hash !== "#top") {
-    revealInvitation({ focusHeading: false, playMusic: false, animate: false });
+    revealInvitation({ focusHeading: false, animate: false });
     window.requestAnimationFrame(() => {
       document.querySelector(window.location.hash)?.scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",

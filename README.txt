@@ -1,7 +1,6 @@
 Open index.html in a browser, or upload this whole folder to any static host.
 
 Add yourself (not included in what was shared):
-  music.mp3       background music (same folder as index.html)
   og-invitation.jpg  1200x630 link-preview image. Most chat apps need a full https:// address
                      in the og:image tags of index.html.
 

@@ -627,8 +627,7 @@ button {
 .button svg,
 .scroll-cue svg,
 .event-detail svg,
-.rsvp-action-icon svg,
-.music-icon {
+.rsvp-action-icon svg {
   width: 20px;
   height: 20px;
   flex: 0 0 auto;
@@ -670,33 +669,6 @@ button {
   font-weight: 500;
   font-style: italic;
   letter-spacing: 0.01em;
-}
-
-/* Music */
-.music-toggle {
-  position: fixed;
-  z-index: 900;
-  top: max(16px, env(safe-area-inset-top));
-  right: 16px;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 1px solid rgba(201, 147, 122, 0.72);
-  border-radius: 50%;
-  color: var(--ivory);
-  background: rgba(88, 46, 55, 0.94);
-  box-shadow: 0 8px 24px rgba(70, 42, 50, 0.18);
-  cursor: pointer;
-}
-
-.music-toggle:not([hidden]) {
-  display: grid;
-  place-items: center;
-}
-
-.music-toggle.is-muted .music-icon-on,
-.music-toggle:not(.is-muted) .music-icon-off {
-  display: none;
 }
 
 /* Hero Smooth Entrance */
